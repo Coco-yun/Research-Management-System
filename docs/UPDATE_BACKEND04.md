@@ -1,0 +1,10 @@
+# Backend04 — authentication and permission verification
+Base: P0A + Backend01 + Backend02; no frontend, schema, .env or existing data replacement.
+
+- Local file throttle: 5 login attempts per username/IP and 30 per IP per 15 minutes, including successful logins. Uses REMOTE_ADDR, not untrusted forwarded headers. Shared local storage/security must be writable by Apache and outside public root. Single-host only; not a distributed limiter. Corrupt/unwritable state fails closed. Do not delete throttle state while Apache is running.
+- Old sessions require re-login. Idle timeout 30 minutes, absolute timeout 8 hours; password reset invalidates subsequent authenticated requests in old sessions. Existing short passwords still authenticate. New/reset passwords 12–72 bytes.
+- Public registration disabled for institution-managed identities; existing registration UI unchanged. Public self-reset remains disabled. Admin-only POST /api/v1/admin/users/{id}/reset-password with JSON password, current CSRF and session. No password or hash in response or audit log. Use HTTPS for non-local deployment. Successful login and admin reset logged; failed login counters are stored separately, not per-event audit records.
+- No new frontend reset button. Use existing UI for normal logins; API reset can be integrated later. Do not use real accounts for destructive tests.
+
+## Local acceptance
+Run tests/login_guard_test.php, tests/session_test.php and tests/scope_test.php with php.exe. Then use browser to sign in as admin, secretary02, chen, separately. With existing demo data: admin can open projects 101/102; secretary02 can open 102 but not 101; chen can open owned 102 but not 101 (member access not yet supported); admin users endpoint admin only. In DevTools console run fetch('/index.php?path=/api/v1/projects/102').then(r=>console.log(r.status)) and similarly 101, /admin/users, /me. Logout then /me must return 401. No approval mutations needed at this step. Test limit with a nonexistent username only; avoid blocking actual accounts. Full approval mutation and password-reset tests should run on a copied test DB. PHP CLI tests do not prove HTTP/MySQL integration.

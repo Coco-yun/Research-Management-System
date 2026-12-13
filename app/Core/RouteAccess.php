@@ -1,0 +1,120 @@
+<?php
+declare(strict_types=1);
+namespace App\Core;
+final class RouteAccess {
+    // Exact route templates, not user-controlled path prefixes. Unknown routes fail closed.
+    public const RULES = [
+        'GET /api/v1/health' => 'public',
+        'GET /api/v1/csrf' => 'public',
+        'POST /api/v1/auth/login' => 'public',
+        'POST /api/v1/auth/register' => 'public',
+        'POST /api/v1/auth/forgot-password' => 'public',
+        'POST /api/v1/auth/reset-password' => 'public',
+        'POST /api/v1/auth/logout' => 'public',
+        'GET /api/v1/me' => 'session',
+        'GET /api/v1/dashboard' => 'dashboard.view',
+        'GET /api/v1/documents/projects' => 'projects.view',
+        'POST /api/v1/projects/{id}/attachments' => 'projects.edit',
+        'GET /api/v1/projects/{id}/attachments/{attachmentId}' => 'projects.view',
+        'DELETE /api/v1/projects/{id}/attachments/{attachmentId}' => 'projects.edit',
+        'GET /api/v1/documents/achievements' => 'achievements.view',
+        'POST /api/v1/achievements/{id}/attachments' => 'achievements.edit',
+        'GET /api/v1/achievements/{id}/attachments/{attachmentId}' => 'achievements.view',
+        'DELETE /api/v1/achievements/{id}/attachments/{attachmentId}' => 'achievements.edit',
+
+        'GET /api/v1/projects' => 'projects.view',
+        'POST /api/v1/projects' => 'projects.edit',
+        'GET /api/v1/projects/{id}' => 'projects.view',
+        'PATCH /api/v1/projects/{id}' => 'projects.edit',
+        'POST /api/v1/projects/{id}/submit' => 'projects.edit',
+        'DELETE /api/v1/projects/{id}' => 'projects.edit',
+        'GET /api/v1/projects/{id}/members' => 'projects.view',
+        'GET /api/v1/projects/{id}/progress' => 'projects.view',
+        'GET /api/v1/projects/{id}/milestones' => 'projects.view',
+        'GET /api/v1/projects/{id}/gantt' => 'projects.view',
+        'GET /api/v1/projects/{id}/attachments' => 'projects.view',
+        'POST /api/v1/projects/{id}/start' => 'projects.edit',
+        'POST /api/v1/projects/{id}/members' => 'projects.edit',
+        'PATCH /api/v1/projects/{id}/members/{memberId}' => 'projects.edit',
+        'DELETE /api/v1/projects/{id}/members/{memberId}' => 'projects.edit',
+        'POST /api/v1/projects/{id}/progress' => 'projects.edit',
+        'POST /api/v1/projects/{id}/milestones' => 'projects.edit',
+        'PATCH /api/v1/projects/{id}/milestones/{milestoneId}' => 'projects.edit',
+        'DELETE /api/v1/projects/{id}/milestones/{milestoneId}' => 'projects.edit',
+        'POST /api/v1/projects/{id}/midterm' => 'projects.edit',
+        'POST /api/v1/projects/{id}/close' => 'projects.edit',
+        'POST /api/v1/projects/{id}/archive' => 'projects.edit',
+        'POST /api/v1/projects/{id}/reopen-legacy' => 'projects.edit',
+        'GET /api/v1/projects/{id}/review-history' => 'projects.view',
+        'GET /api/v1/researchers' => 'researchers.view',
+        'GET /api/v1/researchers/{id}' => 'researchers.view',
+        'GET /api/v1/researchers/{id}/portfolio' => 'researchers.view',
+        'DELETE /api/v1/researchers/{id}' => 'admin.manage',
+        'GET /api/v1/achievements' => 'achievements.view',
+        'POST /api/v1/achievements' => 'achievements.edit',
+        'GET /api/v1/achievements/{id}' => 'achievements.view',
+        'PATCH /api/v1/achievements/{id}' => 'achievements.edit',
+        'POST /api/v1/achievements/{id}/submit' => 'achievements.edit',
+        'DELETE /api/v1/achievements/{id}' => 'achievements.edit',
+        'GET /api/v1/achievements/{id}/authors' => 'achievements.view',
+        'GET /api/v1/achievements/{id}/attachments' => 'achievements.view',
+        'GET /api/v1/funds/summary' => 'funds.view',
+        'GET /api/v1/funds/budgets' => 'funds.view',
+        'GET /api/v1/funds/budgets/{id}' => 'funds.view',
+        'POST /api/v1/funds/budgets' => 'funds.budgets.manage',
+        'PATCH /api/v1/funds/budgets/{id}' => 'funds.budgets.manage',
+        'GET /api/v1/funds/allocations' => 'funds.view',
+        'GET /api/v1/funds/allocations/{id}' => 'funds.view',
+        'POST /api/v1/funds/allocations' => 'funds.allocations.manage',
+        'GET /api/v1/funds/expenses' => 'funds.view',
+        'GET /api/v1/funds/expenses/{id}' => 'funds.view',
+        'POST /api/v1/funds/expenses' => 'funds.expenses.manage',
+        'PATCH /api/v1/funds/expenses/{id}' => 'funds.expenses.manage',
+        'POST /api/v1/funds/expenses/{id}/submit' => 'funds.expenses.manage',
+        'DELETE /api/v1/funds/expenses/{id}' => 'funds.expenses.manage',
+        'GET /api/v1/approvals' => 'approvals.view',
+        'GET /api/v1/approvals/{id}' => 'approvals.view',
+        'POST /api/v1/approvals/{id}/decision' => 'approvals.decide',
+        'GET /api/v1/announcements' => 'announcements.view',
+        'POST /api/v1/announcements' => 'announcements.edit',
+        'GET /api/v1/announcements/{id}' => 'announcements.view',
+        'PATCH /api/v1/announcements/{id}' => 'announcements.edit',
+        'DELETE /api/v1/announcements/{id}' => 'announcements.edit',
+        'GET /api/v1/notifications' => 'notifications.view',
+        'PATCH /api/v1/notifications/{id}' => 'notifications.view',
+        'GET /api/v1/todos' => 'todos.manage',
+        'POST /api/v1/todos' => 'todos.manage',
+        'GET /api/v1/todos/{id}' => 'todos.manage',
+        'PATCH /api/v1/todos/{id}' => 'todos.manage',
+        'DELETE /api/v1/todos/{id}' => 'todos.manage',
+        'PATCH /api/v1/todos/{id}/toggle' => 'todos.manage',
+        'GET /api/v1/admin/users' => 'admin.manage',
+        'POST /api/v1/admin/users' => 'admin.manage',
+        'GET /api/v1/admin/users/{id}' => 'admin.manage',
+        'PATCH /api/v1/admin/users/{id}' => 'admin.manage',
+        'POST /api/v1/admin/users/{id}/reset-password' => 'admin.manage',
+        'DELETE /api/v1/admin/users/{id}' => 'admin.manage',
+        'GET /api/v1/admin/departments' => 'session',
+        'GET /api/v1/admin/departments/{id}' => 'session',
+        'GET /api/v1/admin/roles' => 'admin.manage',
+        'GET /api/v1/admin/operation-logs' => 'admin.manage',
+        'GET /api/v1/profile' => 'session',
+        'PATCH /api/v1/profile' => 'session',
+        'GET /api/v1/achievement-categories' => 'achievements.view',
+        'GET /api/v1/achievement-statistics' => 'achievements.view',
+    ];
+    public static function validId(string $id): bool {
+        return preg_match('/^[1-9][0-9]*$/D',$id)===1 && filter_var($id,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]])!==false;
+    }
+    public static function authorize(string $route,array $args=[]): void {
+        $permission=self::RULES[$route]??null;
+        if($permission===null) { ApiResponse::error('FORBIDDEN','接口尚未配置访问权限。',403); return; }
+        // Preserve login, disabled registration/reset, logout and CSRF endpoint behavior.
+        if($permission==='public') return;
+        $user=str_starts_with($route,'GET ')?ApiSupport::user():ApiSupport::writeUser();
+        if(!in_array($user['role'],['admin','secretary','researcher'],true) || ($permission!=='session' && !Auth::can($user,$permission))) {
+            ApiResponse::error('FORBIDDEN','当前账号缺少接口访问权限。',403); return;
+        }
+        foreach($args as $id) if(!self::validId($id)) { ApiResponse::error('VALIDATION_ERROR','资源编号无效。',422); return; }
+    }
+}

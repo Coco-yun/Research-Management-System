@@ -1,0 +1,49 @@
+:root {
+  /* 定稿：参考图「雾面深蓝 + 米白」 */
+  --c-ink: #1E2D3D;
+  --c-deep: #4E5F6F;
+  --c-primary: #4A5F7C;
+  --c-accent: #6B7B92;
+  --c-mist: #8DA5C6;
+  --c-cream: #F1F2ED;
+
+  --bg: var(--c-cream);
+  --surface: #FAFAFA;
+  --surface-soft: #F6F8F5;
+  --surface-tint: #F0F2EE;
+  --sidebar: var(--c-deep);
+  --sidebar-deep: #425768;
+  --primary: var(--c-primary);
+  --primary-hover: #3B4D66;
+  --primary-soft: #E7EDF6;
+  --primary-line: #C8D2E0;
+  --text: var(--c-ink);
+  --text-soft: #33445A;
+  --muted: #7A8796;
+  --border: #E2E3DC;
+  --border-strong: #C9CCC4;
+
+  /* 玻璃质感 */
+  --glass: rgba(255, 255, 255, .4);
+  --glass-strong: rgba(250, 250, 250, .78);
+  --glass-line: rgba(255, 255, 255, .9);
+  --glass-dark: rgba(78, 95, 111, .72);
+  --glass-sheen: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.04) 50%, rgba(255,255,255,.22));
+  --glass-tint: radial-gradient(ellipse 75% 130% at 6% 0%, rgba(141,165,198,.3), transparent 62%), radial-gradient(ellipse 70% 120% at 96% 100%, rgba(214,193,148,.2), transparent 62%);
+  --glass-shadow: 0 18px 48px rgba(30, 45, 61, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
+
+  /* 状态色：扩展建议，待确认 */
+  --success: #2AA6A0;
+  --success-soft: #E7F5F4;
+  --warning: #B48641;
+  --warning-soft: #FBF0DA;
+  --danger: #B91C1C;
+  --danger-soft: #FBECEC;
+
+  --radius-xl: 24px;
+  --radius-lg: 14px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-frame: 0 20px 50px rgba(30, 45, 61, .12);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}

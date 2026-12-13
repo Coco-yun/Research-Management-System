@@ -1,0 +1,88 @@
+﻿Route,Handler,Authentication,CSRF,Existing authorization (static review)
+GET /api/v1/health,$health:show,public/session,no,session/auth endpoint
+GET /api/v1/csrf,$auth:csrf,public/session,no,session/auth endpoint
+POST /api/v1/auth/login,$auth:login,public/session,yes,session/auth endpoint
+POST /api/v1/auth/register,$auth:register,public/session,yes,disabled
+POST /api/v1/auth/forgot-password,$auth:forgotPassword,public/session,yes,disabled
+POST /api/v1/auth/reset-password,$auth:resetPassword,public/session,yes,disabled
+POST /api/v1/auth/logout,$auth:logout,public/session,yes,session/auth endpoint
+GET /api/v1/me,$auth:me,required,no,authenticated
+GET /api/v1/dashboard,$dashboard:show,required,no,dashboard.view + data scope
+GET /api/v1/projects,ProjectsController::class:index,required,no,role + scoped records + state checks as applicable
+POST /api/v1/projects,ProjectsController::class:store,required,yes,role + scoped records + state checks as applicable
+GET /api/v1/projects/{id},ProjectsController::class:show,required,no,role + scoped records + state checks as applicable
+PATCH /api/v1/projects/{id},ProjectsController::class:update,required,yes,role + scoped records + state checks as applicable
+POST /api/v1/projects/{id}/submit,ProjectsController::class:submit,required,yes,role + scoped records + state checks as applicable
+DELETE /api/v1/projects/{id},ProjectsController::class:destroy,required,yes,role + scoped records + state checks as applicable
+GET /api/v1/projects/{id}/members,ProjectsController::class:members,required,no,role + scoped records + state checks as applicable
+GET /api/v1/projects/{id}/progress,ProjectsController::class:progress,required,no,role + scoped records + state checks as applicable
+GET /api/v1/projects/{id}/milestones,ProjectsController::class:milestones,required,no,role + scoped records + state checks as applicable
+GET /api/v1/projects/{id}/attachments,ProjectsController::class:attachments,required,no,role + scoped records + state checks as applicable
+POST /api/v1/projects/{id}/start,ProjectExecutionController::class:start,required,yes,role + scoped records + state checks as applicable
+POST /api/v1/projects/{id}/members,ProjectExecutionController::class:addMember,required,yes,role + scoped records + state checks as applicable
+PATCH /api/v1/projects/{id}/members/{memberId},ProjectExecutionController::class:updateMember,required,yes,role + scoped records + state checks as applicable
+DELETE /api/v1/projects/{id}/members/{memberId},ProjectExecutionController::class:removeMember,required,yes,role + scoped records + state checks as applicable
+POST /api/v1/projects/{id}/progress,ProjectExecutionController::class:addProgress,required,yes,role + scoped records + state checks as applicable
+POST /api/v1/projects/{id}/milestones,ProjectExecutionController::class:addMilestone,required,yes,role + scoped records + state checks as applicable
+PATCH /api/v1/projects/{id}/milestones/{milestoneId},ProjectExecutionController::class:updateMilestone,required,yes,role + scoped records + state checks as applicable
+DELETE /api/v1/projects/{id}/milestones/{milestoneId},ProjectExecutionController::class:removeMilestone,required,yes,role + scoped records + state checks as applicable
+POST /api/v1/projects/{id}/midterm,ProjectLifecycleController::class:midterm,required,yes,researcher owner + state
+POST /api/v1/projects/{id}/close,ProjectLifecycleController::class:close,required,yes,researcher owner + state
+POST /api/v1/projects/{id}/archive,ProjectLifecycleController::class:archive,required,yes,admin + state
+POST /api/v1/projects/{id}/reopen-legacy,ProjectLifecycleController::class:reopenLegacy,required,yes,admin + state
+GET /api/v1/projects/{id}/review-history,ProjectLifecycleController::class:history,required,no,role + scoped records + state checks as applicable
+GET /api/v1/researchers,ResearchersController::class:index,required,no,role + scoped records + state checks as applicable
+GET /api/v1/researchers/{id},ResearchersController::class:show,required,no,role + scoped records + state checks as applicable
+DELETE /api/v1/researchers/{id},ResearchersController::class:destroy,required,yes,admin only
+GET /api/v1/achievements,AchievementsController::class:index,required,no,role + scoped records + state checks as applicable
+POST /api/v1/achievements,AchievementsController::class:store,required,yes,role + scoped records + state checks as applicable
+GET /api/v1/achievements/{id},AchievementsController::class:show,required,no,role + scoped records + state checks as applicable
+PATCH /api/v1/achievements/{id},AchievementsController::class:update,required,yes,role + scoped records + state checks as applicable
+POST /api/v1/achievements/{id}/submit,AchievementsController::class:submit,required,yes,role + scoped records + state checks as applicable
+DELETE /api/v1/achievements/{id},AchievementsController::class:destroy,required,yes,role + scoped records + state checks as applicable
+GET /api/v1/achievements/{id}/authors,AchievementsController::class:authors,required,no,role + scoped records + state checks as applicable
+GET /api/v1/achievements/{id}/attachments,AchievementsController::class:attachments,required,no,role + scoped records + state checks as applicable
+GET /api/v1/funds/summary,FundsController::class:summary,required,no,role + scoped records + state checks as applicable
+GET /api/v1/funds/budgets,FundsController::class:budgets,required,no,scoped read; admin/secretary write
+GET /api/v1/funds/budgets/{id},\App\Controllers\Api\BudgetController::class:show,required,no,scoped read; admin/secretary write
+POST /api/v1/funds/budgets,\App\Controllers\Api\BudgetController::class:store,required,yes,scoped read; admin/secretary write
+PATCH /api/v1/funds/budgets/{id},\App\Controllers\Api\BudgetController::class:update,required,yes,scoped read; admin/secretary write
+GET /api/v1/funds/allocations,FundsController::class:allocations,required,no,scoped read; admin/secretary write
+GET /api/v1/funds/allocations/{id},\App\Controllers\Api\AllocationController::class:show,required,no,scoped read; admin/secretary write
+POST /api/v1/funds/allocations,\App\Controllers\Api\AllocationController::class:store,required,yes,scoped read; admin/secretary write
+GET /api/v1/funds/expenses,FundsController::class:expenses,required,no,role + scoped records + state checks as applicable
+GET /api/v1/funds/expenses/{id},FundsController::class:expenseShow,required,no,role + scoped records + state checks as applicable
+POST /api/v1/funds/expenses,\App\Controllers\Api\ExpenseController::class:store,required,yes,role + scoped records + state checks as applicable
+PATCH /api/v1/funds/expenses/{id},\App\Controllers\Api\ExpenseController::class:update,required,yes,role + scoped records + state checks as applicable
+POST /api/v1/funds/expenses/{id}/submit,\App\Controllers\Api\ExpenseController::class:submit,required,yes,role + scoped records + state checks as applicable
+DELETE /api/v1/funds/expenses/{id},\App\Controllers\Api\ExpenseController::class:destroy,required,yes,role + scoped records + state checks as applicable
+GET /api/v1/approvals,ApprovalsController::class:index,required,no,role + scoped records + state checks as applicable
+GET /api/v1/approvals/{id},ApprovalsController::class:show,required,no,role + scoped records + state checks as applicable
+POST /api/v1/approvals/{id}/decision,ApprovalsController::class:decision,required,yes,assigned reviewer + role + stage + scope + state
+GET /api/v1/announcements,ContentController::class:announcements,required,no,authenticated read; admin/secretary publish; admin/author secretary edit/delete
+POST /api/v1/announcements,ContentController::class:announcementStore,required,yes,authenticated read; admin/secretary publish; admin/author secretary edit/delete
+GET /api/v1/announcements/{id},ContentController::class:announcementShow,required,no,authenticated read; admin/secretary publish; admin/author secretary edit/delete
+PATCH /api/v1/announcements/{id},ContentController::class:announcementUpdate,required,yes,authenticated read; admin/secretary publish; admin/author secretary edit/delete
+DELETE /api/v1/announcements/{id},ContentController::class:announcementDestroy,required,yes,authenticated read; admin/secretary publish; admin/author secretary edit/delete
+GET /api/v1/notifications,ContentController::class:notifications,required,no,own records only
+PATCH /api/v1/notifications/{id},ContentController::class:notificationUpdate,required,yes,own records only
+GET /api/v1/todos,TodosController::class:index,required,no,own records only
+POST /api/v1/todos,TodosController::class:store,required,yes,own records only
+GET /api/v1/todos/{id},TodosController::class:show,required,no,own records only
+PATCH /api/v1/todos/{id},TodosController::class:update,required,yes,own records only
+DELETE /api/v1/todos/{id},TodosController::class:destroy,required,yes,own records only
+PATCH /api/v1/todos/{id}/toggle,TodosController::class:toggle,required,yes,own records only
+GET /api/v1/admin/users,AdminController::class:users,required,no,admin only
+POST /api/v1/admin/users,AdminController::class:userStore,required,yes,admin only
+GET /api/v1/admin/users/{id},AdminController::class:userShow,required,no,admin only
+PATCH /api/v1/admin/users/{id},AdminController::class:userUpdate,required,yes,admin only
+POST /api/v1/admin/users/{id}/reset-password,AdminController::class:resetUserPassword,required,yes,admin only
+DELETE /api/v1/admin/users/{id},AdminController::class:userDestroy,required,yes,admin only
+GET /api/v1/admin/departments,AdminController::class:departments,required,no,authenticated shared department directory
+GET /api/v1/admin/departments/{id},AdminController::class:departmentShow,required,no,authenticated shared department directory
+GET /api/v1/admin/roles,AdminController::class:roles,required,no,admin only
+GET /api/v1/admin/operation-logs,AdminController::class:logs,required,no,admin only
+GET /api/v1/profile,ProfileController::class:show,required,no,own records only
+PATCH /api/v1/profile,ProfileController::class:update,required,yes,own records only
+GET /api/v1/achievement-categories,\App\Controllers\Api\AchievementReportsController::class:categories,required,no,authenticated
+GET /api/v1/achievement-statistics,\App\Controllers\Api\AchievementReportsController::class:statistics,required,no,role + scoped records + state checks as applicable
